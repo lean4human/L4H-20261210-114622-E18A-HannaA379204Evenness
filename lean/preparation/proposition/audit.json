@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant coefficient is zero. The coefficient of degree one is one and falls outside the strict bound of the parity claim.",
+      "clause": "normalized",
+      "conclusion": "These normalization hypotheses select the series whose higher coefficients are tested for evenness.",
+      "definitions": "The ordinary series starts at index one, with a(n) represented by PowerSeries.coeff n A. Normalization fixes degrees zero and one.",
+      "dependencies": "Mathlib PowerSeries supplies the integer coefficient ring and its operations. The fixed generating_equation establishes a witness.",
+      "hypotheses": "Lean explicitly assumes constantCoeff A = 0 and coeff 1 A = 1. OEIS OFFSET, FORMULA introduction and EXAMPLE give the same normalization.",
+      "nonvacuity": "The fixed generating_equation exhibits an integer series satisfying both normalization equalities and the required coefficient equations.",
+      "quantifiers": "Lean ranges over all integer formal power series A, then imposes the two normalization conditions and all coefficient equations.",
+      "scope_and_credit": "The normalization is from the OEIS FORMULA opening line and EXAMPLE. TrureTuring supplies the formal existence declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index −1 has the inverse Laurent term. After multiplication, all terms have nonnegative degree, so every relevant coefficient is indexed by a natural number.",
+      "clause": "laurent-equation",
+      "conclusion": "Multiplication gives the coefficient equations with the isolated X and the ordinary summands. Equality in every degree determines the full product, from which division by xA recovers the Laurent identity.",
+      "definitions": "The two occurrences of A to the power m and the outer exponent m+1 reproduce OEIS equation (1) with m as the dummy index.",
+      "dependencies": "The Lean target uses Mathlib integer formal series, coefficients and finite sums. The Laurent reading follows from the term algebra and local finiteness.",
+      "hypotheses": "A has order one and leading coefficient one, so xA has order two and leading coefficient one and is invertible in the Laurent ring.",
+      "nonvacuity": "The fixed generating_equation realizes all the coefficient equalities and generating_unique identifies every zero-constant solution.",
+      "quantifiers": "The OEIS equation sums over all integer Laurent indices. Lean imposes the resulting coefficient equation for every natural degree N.",
+      "scope_and_credit": "Hanna supplied the equation in OEIS NAME and FORMULA (1). Lean expresses its exact coefficients through finite windows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index −1 is inside every window, including degrees zero and one. The isolated X contributes one in degree one and zero in degree zero.",
+      "clause": "isolated-term",
+      "conclusion": "Lean adds X outside the sum and makes the ordinary summand zero at index −1, thereby counting this contribution once.",
+      "definitions": "At m = −1 the second factor has exponent zero. The Laurent summand is A to the power −1, which gives x upon multiplication by xA.",
+      "dependencies": "The exceptional branch in hannaA379204Term and the separate X in wishpool_target_prop implement the Laurent term.",
+      "hypotheses": "The leading term x of A makes it a unit in the Laurent-series ring, where its inverse is used in this term.",
+      "nonvacuity": "The same isolated X occurs in the fixed theorem generating_equation for the explicitly constructed generatingSeries.",
+      "quantifiers": "For every normalized A, there is one exceptional Laurent index, namely the integer m = −1.",
+      "scope_and_credit": "This is the exceptional term of Hanna’s equation (1). The pinned TrureTuring definition implements the same convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the ordinary summand is 5. At m = −2 the exponent (r−1)²−1 is zero. The natural subtraction in the negative branch gives the intended nonnegative exponent.",
+      "clause": "ordinary-summands",
+      "conclusion": "All three branches of hannaA379204Term match the display and the interpretation of inverse powers. The fixed bilateralTerm unfolds to the same branches.",
+      "definitions": "For m = −r, factor A to the power −r out of A to the power −r plus four. The resulting exponent on A is (r−1)²−1 and the unit exponent is −(r−1).",
+      "dependencies": "This definition uses the Mathlib operations on formal power series and invOfUnit for the factor 1+4A^r.",
+      "hypotheses": "The vanishing constant coefficient of A gives constant coefficient one in 1+4A^r, justifying invOfUnit with unit one.",
+      "nonvacuity": "All branches are ordinary integer formal series for normalized A, including generatingSeries from the fixed generating_equation.",
+      "quantifiers": "Each m is an integer. In the negative nonexceptional branch, r = −m is a natural number of at least two.",
+      "scope_and_credit": "The piecewise expression is obtained from Hanna’s source equation (1). The fixed TrureTuring term implements the same algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are retained. At N=0 and N=1 the product X times A has degree at least two and the isolated X supplies the linear term.",
+      "clause": "finite-coefficient-window",
+      "conclusion": "These order bounds show that both omitted tails contribute zero at degree N. Each finite equality therefore has the full degree-N coefficient after multiplication.",
+      "definitions": "Each side extracts degree N. The right side is X plus X times A times the closed-window sum of the ordinary terms.",
+      "dependencies": "Mathlib Finset.Icc over ℤ includes both endpoints. The pinned generating_equation and generating_unique use this same interval.",
+      "hypotheses": "Order(A)=1. The multiplied positive tail has order at least m+2, and the multiplied negative tail for m=−r has order at least (r−1)²+1.",
+      "nonvacuity": "The fixed generating_equation supplies all these coefficient equalities, including at the boundary degrees, for generatingSeries.",
+      "quantifiers": "The coefficients are tested for every natural degree N. Each sum ranges over the closed integer interval from −N−2 to N.",
+      "scope_and_credit": "This is the degree-by-degree reading of Hanna’s equation (1) in the fixed formalization. The source identity remains the mathematical definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index two qualifies and index one is outside scope. The source example gives a(1)=1 and a(2)=6.",
+      "clause": "evenness",
+      "conclusion": "The registered positive direction is universal evenness of the coefficients strictly above index one, as in the first source conjecture.",
+      "definitions": "The ordinary coefficient a(n) is coeff n A. Even of this integer means divisibility by two.",
+      "dependencies": "The candidate calls generating_unique then hanna_conjecture at the fixed commit and uses coeff_mk to identify the relevant coefficient.",
+      "hypotheses": "The parity statement applies under the normalization and every coefficient equation, with the only index restriction being 1 < n.",
+      "nonvacuity": "The fixed generating_equation and generating_unique give existence and uniqueness of the normalized coefficientwise series.",
+      "quantifiers": "For all integer n > 1 in OEIS, Lean quantifies n : ℕ with 1 < n. These are the same eligible indices.",
+      "scope_and_credit": "Hanna proposed the evenness conjecture in OEIS COMMENTS. TrureTuring provides the formal proof. The residue-two biconditional has its own source coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8edf7571d8b91538042a4fa76ffd7082f27fbde258e7eac9c72e4a320c429827",
+  "repository": "lean4human/L4H-20261210-114622-E18A-HannaA379204Evenness",
+  "reviewer_operation": "site-review-F20ucwr6ufRYeEbMR7TfuBGO8k6s1_mhfJFuvL0UgI8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first OEIS A379204 conjecture is exactly the universal evenness assertion above index one. The source series, normalization, bilateral equation, exceptional term, ordinary summands and finite coefficient windows are each anchored in the frozen source and target. The independent residue-two conjecture at the next COMMENTS line has its own coordinate. FORMULA (2)–(5) and the related formal identity are stated identities. The rest of the entry gives data, an example, code and cross-references.",
+  "source_digest": "a4b89bbfeb915e3533c051f480ff4e8bb633b786a4ca3d1a6e12aeeb88218b01",
+  "target_id": "proposition"
+}
