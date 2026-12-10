@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb Z[[x]]$, with $A(0)=0$ and $a(1)=1$.",
+      "id": "normalized",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ, constantCoeff A = 0 → coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the normalized formal power series with integer coefficients defined by the bilateral Laurent identity\n$$\n\\frac{1}{x}=\\sum_{m\\in\\mathbb Z} A(x)^m\\bigl(A(x)^m+4\\bigr)^{m+1}.\n$$",
+      "id": "laurent-equation",
+      "lean_fragment": "    (∀ N : ℕ, coeff N A = coeff N (X + X * A *\n      ∑ m ∈ Finset.Icc (-(N : ℤ) - 2) (N : ℤ), hannaA379204Term A m)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Multiply the defining identity by $xA(x)$. The term at $m=-1$ contributes $x$.",
+      "id": "isolated-term",
+      "lean_fragment": "    (∀ N : ℕ, coeff N A = coeff N (X + X * A *\n      ∑ m ∈ Finset.Icc (-(N : ℤ) - 2) (N : ℤ), hannaA379204Term A m)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT_m(A)=\\begin{cases}\n A^m(A^m+4)^{m+1} & m\\ge 0,\\\\\n 0 & m=-1,\\\\\n A^{(r-1)^2-1}(1+4A^r)^{-(r-1)} & m=-r,\\ r\\ge 2.\n\\end{cases}\n$$\nThe negative power in the last branch uses the formal inverse of the unit $1+4A^r$.",
+      "id": "ordinary-summands",
+      "lean_fragment": "noncomputable def hannaA379204Term (A : PowerSeries ℤ) (m : ℤ) : PowerSeries ℤ :=\n  if 0 ≤ m then A ^ m.toNat * (A ^ m.toNat + 4) ^ (m.toNat + 1)\n  else if m = -1 then 0\n  else A ^ ((m.natAbs - 1) ^ 2 - 1) *\n    invOfUnit (1 + 4 * A ^ m.natAbs) 1 ^ (m.natAbs - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $N\\ge 0$, the degree-$N$ equation is\n$$\n[x^N]A=[x^N]\\!\\left(x+xA\\sum_{m=-N-2}^{N}T_m(A)\\right).\n$$\nAll omitted terms vanish at this degree.",
+      "id": "finite-coefficient-window",
+      "lean_fragment": "    (∀ N : ℕ, coeff N A = coeff N (X + X * A *\n      ∑ m ∈ Finset.Icc (-(N : ℤ) - 2) (N : ℤ), hannaA379204Term A m)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a(n)$ even for every integer $n>1$?",
+      "id": "evenness",
+      "lean_fragment": "    ∀ n : ℕ, 1 < n → Even (coeff n A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea740fa7ee4d5243fc920c75a2a1085dff5f5965",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the Laurent identity using exact finite coefficient windows. The existence and uniqueness of the normalized series and the universal evenness conclusion have fixed upstream declarations.",
+      "credit": "Paul D. Hanna proposed this conjecture in OEIS A379204, an entry dated December 20, 2024. TrureTuring provides the corresponding formal proof at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The conjecture asks whether the bilateral generating equation forces every coefficient above the linear term to be divisible by two.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the normalized formal power series with integer coefficients defined by the bilateral Laurent identity\n$$\n\\frac{1}{x}=\\sum_{m\\in\\mathbb Z} A(x)^m\\bigl(A(x)^m+4\\bigr)^{m+1}.\n$$\nIs $a(n)$ even for every integer $n>1$?",
+      "title": "Hanna’s evenness conjecture for OEIS A379204"
+    },
+    "zh": {
+      "contribution": "Lean 目标以逐次系数的精确有限指标区间表达原方程。归一化级数的存在、唯一性和全称偶性结论均有固定上游声明。",
+      "credit": "Paul D. Hanna 在署期为 2024 年 12 月 20 日的 OEIS A379204 条目提出这条猜想。TrureTuring 在提交 1161e97e2525bf5f234321685d4420c8c52f30a4 给出相应的形式化证明。",
+      "motivation": "这条猜想问，双边 Laurent 生成方程是否迫使高于一次的每个整系数都能被二整除。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是由下述双边 Laurent 恒等式确定的归一化整系数形式幂级数。\n$$\n\\frac{1}{x}=\\sum_{m\\in\\mathbb Z} A(x)^m\\bigl(A(x)^m+4\\bigr)^{m+1}.\n$$\n对每个整数 $n>1$，$a(n)$ 都是偶数吗？",
+      "title": "Hanna 的 OEIS A379204 偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114622-E18A-HannaA379204Evenness",
+  "review_scope": {
+    "boundary_cases": "Index −1 contributes the isolated X. The negative regular branch starts at r=2. Coefficient equations include degrees zero and one, and parity begins at degree two.",
+    "correspondence": {
+      "conclusion": "The integer coefficient a(n) is even for all n > 1. The Lean conclusion is 1 < n → Even (coeff n A).",
+      "correspondence": "The normalized xA is invertible in the Laurent ring. After multiplication, the orders tend to infinity in both tails and the closed coefficient windows are exact, so equality in all degrees recovers the defining identity.",
+      "definitions": "Multiplication by xA isolates x from Laurent index −1. All other terms become the ordinary series described by the piecewise T_m.",
+      "hypotheses": "A has integer coefficients, zero constant coefficient and linear coefficient one. Every nonnegative degree satisfies the exact coefficient equation using the inclusive finite window.",
+      "reviewer": "site-review-F20ucwr6ufRYeEbMR7TfuBGO8k6s1_mhfJFuvL0UgI8",
+      "scope": "The frozen proposition covers the first conjecture. The second COMMENTS conjecture is a separate residue-two biconditional for the sequence indexed from one.",
+      "source_statement": "OEIS A379204 COMMENTS, first conjecture, asserts evenness at every index strictly above one. NAME and FORMULA equation (1) define the series."
+    },
+    "dependencies": "The frozen target imports Mathlib. The fixed upstream generating_equation and generating_unique provide existence and identification, and hanna_conjecture supplies parity for that series.",
+    "domains": "A is an integer formal power series, m is an integer, and coefficient indices N and n are natural numbers. In the negative branch r=−m is at least two.",
+    "nonvacuity": "The fixed generating_equation supplies generatingSeries satisfying the hypotheses. The fixed generating_unique identifies every zero-constant solution of the coefficient equations with generatingSeries.",
+    "preparer": "site-publication-ea740fa7ee4d5243fc920c75a2a1085dff5f5965",
+    "reviewer": "site-review-F20ucwr6ufRYeEbMR7TfuBGO8k6s1_mhfJFuvL0UgI8",
+    "source_sha256": "a4b89bbfeb915e3533c051f480ff4e8bb633b786a4ca3d1a6e12aeeb88218b01",
+    "target_digest": "5d46911806a6a3ab29e6a7bcfc96f44483150127f7709e4ccdd4ad1d54b39fcb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A379204. COMMENTS (%C), first conjecture, “Conjecture: a(n) is even for n > 1.” The defining equation appears in NAME (%N) and FORMULA (%F), equation (1).",
+    "path": "README.md",
+    "prior_credit": "Hanna’s OEIS entry states the conjecture. At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, D5.S1.Recurrence.Parity.BilateralQuarticPowerThetaModFour.hanna_conjecture proves evenness for every index above one, and generating_equation and generating_unique identify its series with the normalized coefficientwise solution of the defining identity.",
+    "revision": "ea740fa7ee4d5243fc920c75a2a1085dff5f5965",
+    "sha256": "a4b89bbfeb915e3533c051f480ff4e8bb633b786a4ca3d1a6e12aeeb88218b01"
+  },
+  "source_digest": "a4b89bbfeb915e3533c051f480ff4e8bb633b786a4ca3d1a6e12aeeb88218b01",
+  "sources": {
+    "README.md": {
+      "sha256": "a4b89bbfeb915e3533c051f480ff4e8bb633b786a4ca3d1a6e12aeeb88218b01"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\n/-- Ordinary power series terms of the coefficientwise Laurent identity. -/\nnoncomputable def hannaA379204Term (A : PowerSeries ℤ) (m : ℤ) : PowerSeries ℤ :=\n  if 0 ≤ m then A ^ m.toNat * (A ^ m.toNat + 4) ^ (m.toNat + 1)\n  else if m = -1 then 0\n  else A ^ ((m.natAbs - 1) ^ 2 - 1) *\n    invOfUnit (1 + 4 * A ^ m.natAbs) 1 ^ (m.natAbs - 1)\n\n/-- Evenness for every index above one of the normalized series in OEIS A379204. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, constantCoeff A = 0 → coeff 1 A = 1 →\n    (∀ N : ℕ, coeff N A = coeff N (X + X * A *\n      ∑ m ∈ Finset.Icc (-(N : ℤ) - 2) (N : ℤ), hannaA379204Term A m)) →\n    ∀ n : ℕ, 1 < n → Even (coeff n A)\n",
+    "state": "preparing",
+    "target_digest": "5d46911806a6a3ab29e6a7bcfc96f44483150127f7709e4ccdd4ad1d54b39fcb"
+  },
+  "target_id": "proposition"
+}

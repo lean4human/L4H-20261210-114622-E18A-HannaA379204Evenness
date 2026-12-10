@@ -24,6 +24,30 @@
           "value": "这条猜想问双边 Laurent 恒等式是否迫使所有高于一次的系数都能被 2 整除。"
         }
       },
+      "review": {
+        "boundary_cases": "Index −1 contributes the isolated X. The negative regular branch starts at r=2. Coefficient equations include degrees zero and one, and parity begins at degree two.",
+        "correspondence": {
+          "conclusion": "The integer coefficient a(n) is even for all n > 1. The Lean conclusion is 1 < n → Even (coeff n A).",
+          "correspondence": "The normalized xA is invertible in the Laurent ring. After multiplication, the orders tend to infinity in both tails and the closed coefficient windows are exact, so equality in all degrees recovers the defining identity.",
+          "definitions": "Multiplication by xA isolates x from Laurent index −1. All other terms become the ordinary series described by the piecewise T_m.",
+          "hypotheses": "A has integer coefficients, zero constant coefficient and linear coefficient one. Every nonnegative degree satisfies the exact coefficient equation using the inclusive finite window.",
+          "reviewer": "site-review-F20ucwr6ufRYeEbMR7TfuBGO8k6s1_mhfJFuvL0UgI8",
+          "scope": "The frozen proposition covers the first conjecture. The second COMMENTS conjecture is a separate residue-two biconditional for the sequence indexed from one.",
+          "source_statement": "OEIS A379204 COMMENTS, first conjecture, asserts evenness at every index strictly above one. NAME and FORMULA equation (1) define the series."
+        },
+        "dependencies": "The frozen target imports Mathlib. The fixed upstream generating_equation and generating_unique provide existence and identification, and hanna_conjecture supplies parity for that series.",
+        "domains": "A is an integer formal power series, m is an integer, and coefficient indices N and n are natural numbers. In the negative branch r=−m is at least two.",
+        "evidence": {
+          "audit_sha256": "783c06ad1133134e1e42f98bf8a5ca431118cca4a6c13cb4727d12818ca0e7c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8edf7571d8b91538042a4fa76ffd7082f27fbde258e7eac9c72e4a320c429827"
+        },
+        "nonvacuity": "The fixed generating_equation supplies generatingSeries satisfying the hypotheses. The fixed generating_unique identifies every zero-constant solution of the coefficient equations with generatingSeries.",
+        "preparer": "site-publication-ea740fa7ee4d5243fc920c75a2a1085dff5f5965",
+        "reviewer": "site-review-F20ucwr6ufRYeEbMR7TfuBGO8k6s1_mhfJFuvL0UgI8",
+        "source_sha256": "a4b89bbfeb915e3533c051f480ff4e8bb633b786a4ca3d1a6e12aeeb88218b01",
+        "target_digest": "5d46911806a6a3ab29e6a7bcfc96f44483150127f7709e4ccdd4ad1d54b39fcb"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "ea740fa7ee4d5243fc920c75a2a1085dff5f5965",
         "sha256": "a4b89bbfeb915e3533c051f480ff4e8bb633b786a4ca3d1a6e12aeeb88218b01"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d46911806a6a3ab29e6a7bcfc96f44483150127f7709e4ccdd4ad1d54b39fcb"
     }
   }
